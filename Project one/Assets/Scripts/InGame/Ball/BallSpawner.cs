@@ -10,6 +10,7 @@ public class BallSpawner : MonoBehaviour
 
     [Space(20), Header("Spawn Setting")]
     [SerializeField] private PlayAreaModifier _playArea;
+    [SerializeField] private BallMoveSpeedProvider _speedProvider;
 
     private Vector2 _leftPoint;
     private Vector2 _rightPoint;
@@ -21,13 +22,13 @@ public class BallSpawner : MonoBehaviour
         _rightPoint = new Vector2(area.xMax, area.yMax);
     }
 
-    private void SpawnBall(float ballMoveSpeed)
+    public void SpawnBall()
     {
         Ball ball = Instantiate(_ballPrefab, GetRandomSpawnPosition(), Quaternion.identity, null);
 
         if (ball != null)
         {
-            ball.BallSetup(ballMoveSpeed);
+            ball.BallSetup(_speedProvider.GetBallMoveSpeed());
             ball.ActivateBall();
         }
     }
@@ -40,6 +41,6 @@ public class BallSpawner : MonoBehaviour
     [ContextMenu("Spawn Ball")]
     private void Debug_SpawnBall()
     {
-        SpawnBall(10f);
+        SpawnBall();
     }
 }
