@@ -22,10 +22,13 @@ public class Ball : MonoBehaviour
         _ballSpriteComponent.enabled = true;
     }
 
+    [ContextMenu("Ball Deactivate")]
     public void DeactivateBall()
     {
         _ballMoveComponent.enabled = false;
         _ballColliderComponent.enabled = false;
         _ballSpriteComponent.enabled = false;
+
+        Destroy(gameObject);
     }
 }
