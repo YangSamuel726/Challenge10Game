@@ -20,6 +20,8 @@ public class GameDifficultController : MonoBehaviour, IDifficultProvider
 
     private float _gameStartTick = 0;
 
+    public float ElapsedTime => Time.time - _gameStartTick;
+
     private void Start()
     {
         _gameStartTick = Time.time;

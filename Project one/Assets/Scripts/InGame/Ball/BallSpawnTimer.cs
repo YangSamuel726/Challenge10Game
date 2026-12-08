@@ -16,6 +16,8 @@ public class BallSpawnTimer : MonoBehaviour
 
     private float _lastSpawnTime = 0;
 
+    public float CurrentInterval => GetSpawnInterval();
+
     private void Start()
     {
         _lastSpawnTime = Time.time;
