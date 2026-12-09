@@ -89,3 +89,6 @@ crashlytics-build.properties
 *_BurstDebugInformation_DoNotShip/
 *_BackUpThisFolder_ButDontShipItWithYourGame/
 *.symbols.zip
+
+# 개인 폴더
+/PrivateFolder
