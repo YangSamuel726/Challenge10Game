@@ -6,6 +6,7 @@ using UnityEngine;
 public class DebugOverlay : MonoBehaviour
 {
     [SerializeField] private GameDifficultController _difficulty;
+    [SerializeField] private GamePlayingTimer _timer;
     [SerializeField] private BallSpawnTimer _spawnTimer;
 
     // 클래스 전체가 아니라 몸통만 감싸야 빌드에서 씬의 컴포넌트가 Missing Script가 되지 않음
@@ -27,7 +28,7 @@ public class DebugOverlay : MonoBehaviour
 
         if (_difficulty != null)
         {
-            GUILayout.Label($"Elapsed Time: {_difficulty.ElapsedTime:F1}s");
+            GUILayout.Label($"Elapsed Time: {_timer.ElapsedGameTime:F1}s");
             GUILayout.Label($"Difficulty: {_difficulty.GetCurrentDifficult():F2}");
         }
 

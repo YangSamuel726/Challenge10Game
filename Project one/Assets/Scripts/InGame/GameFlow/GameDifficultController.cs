@@ -17,18 +17,10 @@ public class GameDifficultController : MonoBehaviour, IDifficultProvider
 {
     [Header("인게임설정")]
     [SerializeField] private float _arriveMaxDifficultTime = 120.0f;
-
-    private float _gameStartTick = 0;
-
-    public float ElapsedTime => Time.time - _gameStartTick;
-
-    private void Start()
-    {
-        _gameStartTick = Time.time;
-    }
+    [SerializeField] private GamePlayingTimer _gamePlayingTimer;
 
     public float GetCurrentDifficult()
     {
-        return Mathf.InverseLerp(0, _arriveMaxDifficultTime, Time.time - _gameStartTick);
+        return Mathf.InverseLerp(0, _arriveMaxDifficultTime, _gamePlayingTimer.ElapsedGameTime);
     }
 }
