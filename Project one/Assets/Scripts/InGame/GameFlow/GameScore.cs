@@ -6,11 +6,11 @@ using UnityEngine.Events;
 
 public class GameScore : MonoBehaviour
 {
-    [SerializeField] private int _gameScore = 0;
-    public int Score => _gameScore;
+    [SerializeField] private float _gameScore = 0;
+    public float Score => _gameScore;
     [SerializeField] private bool _notifyAtStart = true;
 
-    [SerializeField] private UnityEvent<int> _onScoreChanged; // v1: score
+    [SerializeField] private UnityEvent<float> _onScoreChanged; // v1: score
 
     private void Start()
     {
@@ -20,7 +20,7 @@ public class GameScore : MonoBehaviour
         }
     }
 
-    public void AddScore(int score)
+    public void AddScore(float score)
     {
         _gameScore += score;
 
