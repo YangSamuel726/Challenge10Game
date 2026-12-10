@@ -8,8 +8,8 @@ public class GameScoreUI : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI _scoreUI;
 
-    public void GameScoreChanged(int changedScore)
+    public void GameScoreChanged(float changedScore)
     {
-        _scoreUI.SetText("Score: {0}", changedScore);
+        _scoreUI.SetText("Score: {0:1}", changedScore);
     }
 }
