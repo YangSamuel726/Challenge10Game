@@ -6,7 +6,7 @@ using UnityEngine.Events;
 
 public interface IBallHittable
 {
-    public void BallHit();
+    public void BallHit(Collider2D ballCollider);
 }
 
 public class BallCollision : MonoBehaviour
@@ -19,7 +19,7 @@ public class BallCollision : MonoBehaviour
     {
         if (collision.TryGetComponent(out IBallHittable hittable) == true)
         {
-            hittable.BallHit();
+            hittable.BallHit(_collider);
             _onHit.Invoke();
         }
     }

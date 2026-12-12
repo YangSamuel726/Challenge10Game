@@ -4,12 +4,12 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public class ColliderDistanceCalculator : MonoBehaviour
+public class ColliderDistanceCalculator : MonoBehaviour, IBallHittable
 {
     [SerializeField] private Collider2D _standardCollider;
     [SerializeField] private UnityEvent<float> _onColliderDetected; // float: distance
 
-    private void OnTriggerEnter2D(Collider2D collision)
+    public void BallHit(Collider2D collision)
     {
         Bounds other = collision.bounds;
         Bounds std = _standardCollider.bounds;
