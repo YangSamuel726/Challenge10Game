@@ -10,6 +10,8 @@ public class GameScore : MonoBehaviour
     public float Score => _gameScore;
     [SerializeField] private bool _notifyAtStart = true;
 
+    private bool _canAddScore = true;
+
     [SerializeField] private UnityEvent<float> _onScoreChanged; // v1: score
 
     private void Start()
@@ -22,8 +24,19 @@ public class GameScore : MonoBehaviour
 
     public void AddScore(float score)
     {
+        if (_canAddScore == false) { return; }
+
         _gameScore += score;
 
         _onScoreChanged.Invoke(_gameScore);
+    }
+
+    public void StopAddScore()
+    {
+        _canAddScore = false;
+    }
+    public void BeginAddScore()
+    {
+        _canAddScore = true;
     }
 }

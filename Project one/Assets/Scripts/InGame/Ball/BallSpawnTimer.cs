@@ -12,6 +12,8 @@ public class BallSpawnTimer : MonoBehaviour
     [SerializeField] private float _minInterval = 0.3f;
     [SerializeField] private float _maxInterval = 1f;
 
+    private bool _isRunning = true;
+
     [SerializeField] private UnityEvent _onSpawnTimeOver;
 
     private float _lastSpawnTime = 0;
@@ -35,6 +37,8 @@ public class BallSpawnTimer : MonoBehaviour
 
     private void Update()
     {
+        if (_isRunning == false) { return; }
+
         if (Time.time - _lastSpawnTime > GetSpawnInterval())
         {
             _lastSpawnTime = Time.time;
@@ -48,6 +52,15 @@ public class BallSpawnTimer : MonoBehaviour
         float difficult = _difficultProvider?.GetCurrentDifficult() ?? 0;
         float spawnInterval = Mathf.Lerp(_maxInterval, _minInterval, difficult);
         return spawnInterval;
+    }
+
+    public void StopTimer()
+    {
+        _isRunning = false;
+    }
+    public void BeginTimer()
+    {
+        _isRunning = true;
     }
 
     private void OnValidate()
