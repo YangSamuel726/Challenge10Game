@@ -27,16 +27,4 @@ public class GamePlayingTimer : MonoBehaviour
     {
         _isRunning = true;
     }
-
-    public void GameFlowStateChanged(EGameFlowState changedState)
-    {
-        if (changedState == EGameFlowState.IsPlaying)
-        {
-            ResumeTime();
-        }
-        else
-        {
-            PauseTime();
-        }
-    }
 }

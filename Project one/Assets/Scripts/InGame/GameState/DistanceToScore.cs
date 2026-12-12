@@ -1,3 +1,6 @@
+// 작성일: 26.12.11
+// 책임: 거리를 받아서 점수로 치환하고 GameScore에 넘기는 클래스
+
 using UnityEngine;
 
 public class DistanceToScore : MonoBehaviour
