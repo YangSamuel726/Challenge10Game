@@ -12,6 +12,9 @@ public class PlayerMove : MonoBehaviour
     private bool _canMove = true;
     public bool CanMove => _canMove;
 
+    private bool _isLookLeft = false;
+    public bool IsLookLeft => _isLookLeft;
+
     public void FixedUpdate()
     {
         InputState input = InputModule.State;
@@ -26,6 +29,15 @@ public class PlayerMove : MonoBehaviour
     private void Move(float moveX)
     {
         _rigidbody.linearVelocityX = moveX * _moveSpeed;
+
+        if (moveX < 0)
+        {
+            _isLookLeft = true;
+        }
+        else if (moveX > 0)
+        {
+            _isLookLeft = false;
+        }
     }
 
     public void BeginMove()
