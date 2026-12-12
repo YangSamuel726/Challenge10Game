@@ -92,3 +92,4 @@ crashlytics-build.properties
 
 # 개인 폴더
 /PrivateFolder
+/[Gg]ameTestBuild/
