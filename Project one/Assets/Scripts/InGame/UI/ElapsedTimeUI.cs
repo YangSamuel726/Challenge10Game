@@ -11,7 +11,7 @@ public class ElapsedTimeUI : MonoBehaviour
 
     private void Update()
     {
-        _timeText.SetText($"Time: {_gameTimer.ElapsedGameTime:F2}");
-        // _timeText.SetText("Time: {0:2}", _gameTimer.ElapsedGameTime);
+        // _timeText.SetText($"Time: {_gameTimer.ElapsedGameTime:F2}");
+        _timeText.SetText("Time: {0:2}", _gameTimer.ElapsedGameTime);
     }
 }
