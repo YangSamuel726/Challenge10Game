@@ -10,13 +10,19 @@ public class InGameFlow : MonoBehaviour
     [SerializeField] private GameStateController _gameStateController;
     [SerializeField] private Player _player;
     [SerializeField] private BallSpawnTimer _ballSpawnTimer;
+    [SerializeField] private InGameResult _inGameResult;
 
-    [SerializeField] private string _nextScene;
+    [Space(20), Header("씬 이름 참조")]
+    [SerializeField] private string _titleScene;
+    [SerializeField] private string _retryScene;
 
     private void Start()
     {
         // 플레이어 사망시 게임 상태 End로 변경
         _player.RegisterOnPlayerDead(EndGame);
+
+        _inGameResult.RegisterOnTitle(LoadTitleScene);
+        _inGameResult.RegisterOnRetry(LoadRetryScene);
 
         StartGame();
     }
@@ -36,6 +42,17 @@ public class InGameFlow : MonoBehaviour
 
     private void Result()
     {
-        SceneManager.LoadScene(_nextScene);
+        GameInfo result = _gameStateController.GetGameCurrentInfo();
+        _inGameResult.ShowResult(result.DodgedBallCount, result.ElapsedTime, result.Score);
+    }
+
+    private void LoadTitleScene()
+    {
+        SceneManager.LoadScene(_titleScene);
+    }
+
+    private void LoadRetryScene()
+    {
+        SceneManager.LoadScene(_retryScene);
     }
 }

@@ -6,6 +6,10 @@ using UnityEngine.Events;
 
 public class GameStateController : MonoBehaviour
 {
+    [SerializeField] private GameScore _gameScore;
+    [SerializeField] private GamePlayingTimer _gameTimer;
+
+
     [SerializeField] private UnityEvent _onGameStateIsPlaying;
     [SerializeField] private UnityEvent _onGameStateIsEnd;
 
@@ -19,6 +23,25 @@ public class GameStateController : MonoBehaviour
         {
             _onGameStateIsEnd?.Invoke();
         }
+    }
+
+    public GameInfo GetGameCurrentInfo()
+    {
+        return new GameInfo(_gameScore.ScoreAddedCount, _gameTimer.ElapsedGameTime, _gameScore.Score);
+    }
+}
+
+public struct GameInfo
+{
+    public readonly int DodgedBallCount;
+    public readonly float ElapsedTime;
+    public readonly float Score;
+
+    public GameInfo(int dodgedBallCount, float elapsedTime, float score)
+    {
+        DodgedBallCount = dodgedBallCount;
+        ElapsedTime = elapsedTime;
+        Score = score;
     }
 }
 
