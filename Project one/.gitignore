@@ -98,3 +98,7 @@ crashlytics-build.properties
 # TextMesh Pro 기본 리소스, Window > TextMeshPro > Import TMP Essential Resources로 다시 받을 수 있음
 /[Aa]ssets/TextMesh Pro/
 /[Aa]ssets/TextMesh Pro.meta
+
+# 오디오 원본 파일, 저장소에 올리지 않음
+/[Aa]ssets/[Rr]esources/[Ss]ound/*.wav
+/[Aa]ssets/[Rr]esources/[Ss]ound/*.wav.meta
