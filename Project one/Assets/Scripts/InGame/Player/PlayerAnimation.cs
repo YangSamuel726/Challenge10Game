@@ -5,12 +5,16 @@ using UnityEngine;
 
 public class PlayerAnimation : MonoBehaviour
 {
+    [SerializeField] private Player _player;
     [SerializeField] private PlayerMove _move;
     [SerializeField] private Animator _animator;
     [SerializeField] private SpriteRenderer _renderer;
 
+    private static readonly int IsDead = Animator.StringToHash("IsDead");
+
     private void Update()
     {
         _renderer.flipX = _move.IsLookLeft;
+        _animator.SetBool(IsDead, _player.IsDead);
     }
 }

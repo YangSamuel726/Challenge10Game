@@ -1,14 +1,17 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class TitleManager : MonoBehaviour
+public class TitleManager : MonoBehaviour, IDifficultProvider
 {
     [SerializeField] private string _nextScene;
 
     [SerializeField] private Button _startButton;
     [SerializeField] private Button _optionButton;
     [SerializeField] private Button _exitButton;
+
+    [SerializeField] private UnityEvent _onClickOptionButton;
 
     public void Start()
     {
@@ -24,7 +27,7 @@ public class TitleManager : MonoBehaviour
 
     private void OnOption()
     {
-        Debug.Log($"[TitleManager]: Option 버튼 눌림");
+        _onClickOptionButton?.Invoke();
     }
 
     private void OnExit()
@@ -42,5 +45,10 @@ public class TitleManager : MonoBehaviour
         {
             _startButton.onClick.RemoveListener(OnStart);
         }
+    }
+
+    public float GetCurrentDifficult()
+    {
+        return 0;
     }
 }

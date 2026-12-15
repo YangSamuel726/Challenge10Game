@@ -17,8 +17,6 @@ public class ColliderDistanceCalculator : MonoBehaviour, IBallHittable
         bool isOtherLeft = other.center.x < std.center.x;
         float gap = isOtherLeft ? std.min.x - other.max.x : other.min.x - std.max.x;
 
-        Debug.Log($"공 닿음, Distance =>{gap}");
-
         // 가로로 겹친 채 지나간 경우는 간격 0으로 처리
         _onColliderDetected.Invoke(Mathf.Max(0f, gap));
     }

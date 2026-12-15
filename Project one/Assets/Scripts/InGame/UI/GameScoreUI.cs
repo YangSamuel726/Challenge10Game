@@ -10,6 +10,6 @@ public class GameScoreUI : MonoBehaviour
 
     public void GameScoreChanged(float changedScore)
     {
-        _scoreUI.SetText("Score: {0:1}", changedScore);
+        _scoreUI.SetText("Score: {0}", changedScore);
     }
 }
