@@ -9,6 +9,14 @@ public class Ball : MonoBehaviour
     [SerializeField] private Collider2D _ballColliderComponent;
     [SerializeField] private SpriteRenderer _ballSpriteComponent;
 
+    [SerializeField] private ParticleSystem _ballDestroyVFX;
+    [SerializeField] private float _destroyDelay = 3f;
+
+    private void Awake()
+    {
+        _destroyDelay = Mathf.Max(0.1f, _destroyDelay);
+    }
+
     public void BallSetup(float ballMoveSpeed)
     {
         _ballMoveComponent.SetBallMoveSpeed(ballMoveSpeed);
@@ -29,6 +37,8 @@ public class Ball : MonoBehaviour
         _ballColliderComponent.enabled = false;
         _ballSpriteComponent.enabled = false;
 
-        Destroy(gameObject);
+        _ballDestroyVFX.gameObject.SetActive(true);
+
+        Destroy(gameObject, _destroyDelay);
     }
 }

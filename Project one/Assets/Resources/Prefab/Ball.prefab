@@ -34,7 +34,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 4897533872583647866}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &687162893806607532
@@ -175,6 +176,8 @@ MonoBehaviour:
   _ballMoveComponent: {fileID: 3709855294222641788}
   _ballColliderComponent: {fileID: 24041106161984839}
   _ballSpriteComponent: {fileID: 687162893806607532}
+  _ballDestroyVFX: {fileID: 2417467606863065555}
+  _destroyDelay: 3
 --- !u!114 &4302719257007311142
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -217,3 +220,74 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BallMove
   _ballMoveSpeed: 5
   _rigidbody: {fileID: 8923997042111267500}
+--- !u!1001 &744596703735845276
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 4502556330035911604}
+    m_Modifications:
+    - target: {fileID: 5306049438757729254, guid: 8ff1597a4a1ba7641afdd1582d2ca002, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5306049438757729254, guid: 8ff1597a4a1ba7641afdd1582d2ca002, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5306049438757729254, guid: 8ff1597a4a1ba7641afdd1582d2ca002, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5306049438757729254, guid: 8ff1597a4a1ba7641afdd1582d2ca002, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5306049438757729254, guid: 8ff1597a4a1ba7641afdd1582d2ca002, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5306049438757729254, guid: 8ff1597a4a1ba7641afdd1582d2ca002, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5306049438757729254, guid: 8ff1597a4a1ba7641afdd1582d2ca002, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5306049438757729254, guid: 8ff1597a4a1ba7641afdd1582d2ca002, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5306049438757729254, guid: 8ff1597a4a1ba7641afdd1582d2ca002, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5306049438757729254, guid: 8ff1597a4a1ba7641afdd1582d2ca002, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7582638619357852835, guid: 8ff1597a4a1ba7641afdd1582d2ca002, type: 3}
+      propertyPath: m_Name
+      value: VFX_BallDestroy
+      objectReference: {fileID: 0}
+    - target: {fileID: 7582638619357852835, guid: 8ff1597a4a1ba7641afdd1582d2ca002, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8ff1597a4a1ba7641afdd1582d2ca002, type: 3}
+--- !u!198 &2417467606863065555 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 3159775670331777103, guid: 8ff1597a4a1ba7641afdd1582d2ca002, type: 3}
+  m_PrefabInstance: {fileID: 744596703735845276}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4897533872583647866 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5306049438757729254, guid: 8ff1597a4a1ba7641afdd1582d2ca002, type: 3}
+  m_PrefabInstance: {fileID: 744596703735845276}
+  m_PrefabAsset: {fileID: 0}
