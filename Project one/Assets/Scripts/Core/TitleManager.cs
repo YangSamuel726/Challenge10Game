@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-public class TitleManager : MonoBehaviour
+public class TitleManager : MonoBehaviour, IDifficultProvider
 {
     [SerializeField] private string _nextScene;
 
@@ -42,5 +42,10 @@ public class TitleManager : MonoBehaviour
         {
             _startButton.onClick.RemoveListener(OnStart);
         }
+    }
+
+    public float GetCurrentDifficult()
+    {
+        return 0;
     }
 }
