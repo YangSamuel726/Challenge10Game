@@ -18,7 +18,10 @@ public class Player : MonoBehaviour, IBallHittable
     {
         Debug.Log($"[{GetType()}]: Player hitted by ball");
 
-        _isDead = true;
-        _onPlayerDead?.Invoke();
+        if (_isDead == false)
+        {
+            _isDead = true;
+            _onPlayerDead?.Invoke();
+        }
     }
 }
