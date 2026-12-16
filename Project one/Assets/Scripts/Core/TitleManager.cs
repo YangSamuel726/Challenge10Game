@@ -9,14 +9,18 @@ public class TitleManager : MonoBehaviour, IDifficultProvider
 
     [SerializeField] private Button _startButton;
     [SerializeField] private Button _optionButton;
+    [SerializeField] private Button _howToPlayButton;
     [SerializeField] private Button _exitButton;
 
     [SerializeField] private UnityEvent _onClickOptionButton;
+    [SerializeField] private GameObject _howToPlayPanel;
+
 
     public void Start()
     {
         _startButton.onClick.AddListener(OnStart);
         _optionButton.onClick.AddListener(OnOption);
+        _howToPlayButton.onClick.AddListener(OnHowToPlay);
         _exitButton.onClick.AddListener(OnExit);
     }
 
@@ -28,6 +32,11 @@ public class TitleManager : MonoBehaviour, IDifficultProvider
     private void OnOption()
     {
         _onClickOptionButton?.Invoke();
+    }
+
+    public void OnHowToPlay()
+    {
+        _howToPlayPanel.SetActive(!_howToPlayPanel.activeSelf);
     }
 
     private void OnExit()
