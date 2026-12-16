@@ -102,3 +102,6 @@ crashlytics-build.properties
 # 오디오 원본 파일, 저장소에 올리지 않음
 /[Aa]ssets/[Rr]esources/[Ss]ound/*.wav
 /[Aa]ssets/[Rr]esources/[Ss]ound/*.wav.meta
+
+# 웹 빌드 중 Burst가 만드는 산출물
+/[Dd]ata/Plugins/lib_burst_generated*
