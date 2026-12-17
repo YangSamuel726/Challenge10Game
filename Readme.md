@@ -8,4 +8,4 @@
 
 | 만든 순서 | 게임 제목 | 게임 대표 이미지 | 한 줄 소개 | 플레이 링크 |
 | :---------: | --------- | ---------------- | --------- | ------- |
-| 1         | [Close Call](./Project%20One/Readme.md) | <a href="./Project One/Readme.md"><img src="./ReadmeImages/closecall_cover_630x500.png" width=200></a> | 하늘에서 떨어지는 공을 아슬아슬하게 피하는 게임입니다. | [[itch.io 플레이 링크]](https://yangsamuel726.itch.io/close-call) |
+| 1         | [Close Call](./Project%20one/Readme.md) | <a href="./Project one/Readme.md"><img src="./ReadmeImages/closecall_cover_630x500.png" width=200></a> | 하늘에서 떨어지는 공을 아슬아슬하게 피하는 게임입니다. | [[itch.io 플레이 링크]](https://yangsamuel726.itch.io/close-call) |
