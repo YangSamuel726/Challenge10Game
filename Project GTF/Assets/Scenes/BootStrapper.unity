@@ -335,6 +335,8 @@ MonoBehaviour:
   - SceneName: InGame
     SceneID: 2
     Exclusive: 1
+  _sceneLoadStartEvent: {fileID: 11400000, guid: 4a13f66d3f0da9946a80987c01569012, type: 2}
+  _sceneLoadEndEvent: {fileID: 11400000, guid: 015ccecca3cfda1418217b583d7866c4, type: 2}
 --- !u!4 &1501464204
 Transform:
   m_ObjectHideFlags: 0

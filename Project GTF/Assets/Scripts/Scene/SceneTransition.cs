@@ -13,6 +13,8 @@ public class SceneTransition : MonoBehaviour
     [SerializeField] private Color _fadeOutColor;
     [SerializeField] private Color _fadeInColor;
 
+    public float TransitionTime => _transitionTime;
+
     private bool _isBusy = false;
 
     private void Start()

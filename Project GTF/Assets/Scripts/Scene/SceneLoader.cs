@@ -22,6 +22,10 @@ public class SceneLoader : MonoBehaviour
     private Dictionary<SceneID, SceneMap> _sceneMappingDict = new Dictionary<SceneID, SceneMap>();
     private HashSet<SceneID> _activateScene = new HashSet<SceneID>();
 
+    [Space(20), Header("Scene Event")]
+    [SerializeField] private FloatEventSO _sceneLoadStartEvent;
+    [SerializeField] private EventSO _sceneLoadEndEvent;
+
     private void Awake()
     {
         if (_instance == null)
@@ -64,6 +68,7 @@ public class SceneLoader : MonoBehaviour
         _isBusy = true;
         try
         {
+            _sceneLoadStartEvent.Invoke(_transition.TransitionTime);
             await _transition.FadeOut();
 
             bool isSceneExclusive = map.Exclusive;
@@ -75,6 +80,7 @@ public class SceneLoader : MonoBehaviour
             await LoadScene(loadScene);
 
             await _transition.FadeIn();
+            _sceneLoadEndEvent.Invoke();
         }
         finally
         {
