@@ -8,56 +8,54 @@ public class ViewManager : MonoBehaviour
 {
     [SerializeField] private CinemachineCamera _playerCamera;
     [SerializeField] private CinemachineCamera _boardCamera;
-    [SerializeField] private CinemachineCamera _doorCamera;
 
-    private bool _canPlayerChangeView = true;
-    private bool _changePlayerView = false;
+    private bool _canPlayerChangeView = false;
+    private bool _isPlayerView = false;
 
     private void Update()
     {
-        bool prevIsChangeView = _changePlayerView;
-        bool isChangeView = InputModule.State.ChangeView;
-        if (prevIsChangeView != isChangeView && _canPlayerChangeView == true)
+        if (_canPlayerChangeView == true)
         {
-            if (isChangeView == true)
+            bool prevIsPlayerView = _isPlayerView;
+            bool curIsPlayerView = InputModule.State.ChangeView;
+            if (prevIsPlayerView != curIsPlayerView)
             {
-                SetViewToPlayer();
+                if (curIsPlayerView == true)
+                {
+                    SetViewToPlayer();
+                }
+                else
+                {
+                    SetViewToBoard();
+                }
+                _isPlayerView = curIsPlayerView;
             }
-            else
-            {
-                SetViewToBoard();
-            }
-            _changePlayerView = isChangeView;
         }
     }
 
-    [ContextMenu("SetViewToPlayer")]
-    public void SetViewToPlayer()
+    [ContextMenu("OnlyBoardView")]
+    public void OnlyBoardView()
+    {
+        _canPlayerChangeView = false;
+        SetViewToBoard();
+    }
+
+    [ContextMenu("PlayerBoardView")]
+    public void PlayerBoardView()
+    {
+        _canPlayerChangeView = true;
+        SetViewToBoard();
+    }
+
+    private void SetViewToPlayer()
     {
         _playerCamera.Prioritize();
         Cursor.lockState = CursorLockMode.Locked;
     }
 
-    [ContextMenu("SetViewToBoard")]
-    public void SetViewToBoard()
+    private void SetViewToBoard()
     {
         _boardCamera.Prioritize();
         Cursor.lockState = CursorLockMode.None;
-    }
-
-    [ContextMenu("SetViewToDoor")]
-    public void setViewToDoor()
-    {
-        _doorCamera.Prioritize();
-        Cursor.lockState = CursorLockMode.Locked;
-    }
-
-    public void EnablePlayerChangeViewAccess()
-    {
-        _canPlayerChangeView = true;
-    }
-    public void DisablePlayerChangeViewAccess()
-    {
-        _canPlayerChangeView = false;
     }
 }
