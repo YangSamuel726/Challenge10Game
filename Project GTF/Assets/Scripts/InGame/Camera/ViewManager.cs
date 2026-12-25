@@ -9,6 +9,7 @@ public class ViewManager : MonoBehaviour
     [SerializeField] private CinemachineCamera _previewCamera;
     [SerializeField] private CinemachineCamera _playerCamera;
     [SerializeField] private CinemachineCamera _boardCamera;
+    [SerializeField] private CinemachineCamera _doorCamera;
 
     private bool _canPlayerChangeView = false;
     private bool _isPlayerView = false;
@@ -59,6 +60,12 @@ public class ViewManager : MonoBehaviour
         SetViewToBoard();
     }
 
+    public void DoorView()
+    {
+        _canPlayerChangeView = false;
+        SetViewToDoor();
+    }
+
     private void SetViewToPreview()
     {
         _previewCamera.Prioritize();
@@ -74,5 +81,11 @@ public class ViewManager : MonoBehaviour
     {
         _boardCamera.Prioritize();
         Cursor.lockState = CursorLockMode.None;
+    }
+
+    private void SetViewToDoor()
+    {
+        _doorCamera.Prioritize();
+        Cursor.lockState = CursorLockMode.Locked;
     }
 }
