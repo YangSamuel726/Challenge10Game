@@ -3543,7 +3543,7 @@ MonoBehaviour:
   - {fileID: 596676312}
   - {fileID: 60864656}
   _playerStartIndex: 0
-  _opponentStartIndex: 12
+  _opponentStartIndex: 71
   _roadPosOffset: {x: 0, y: 0.07, z: 0}
   _afterMoveDelay: 0.2
   _playerArriveEvent: {fileID: 11400000, guid: 15fb89c7d93fe2442974926a09c6185a, type: 2}
