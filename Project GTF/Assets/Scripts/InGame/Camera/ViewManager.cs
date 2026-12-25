@@ -6,6 +6,7 @@ using UnityEngine;
 
 public class ViewManager : MonoBehaviour
 {
+    [SerializeField] private CinemachineCamera _previewCamera;
     [SerializeField] private CinemachineCamera _playerCamera;
     [SerializeField] private CinemachineCamera _boardCamera;
 
@@ -33,6 +34,17 @@ public class ViewManager : MonoBehaviour
         }
     }
 
+    private void OnDisable()
+    {
+        Cursor.lockState = CursorLockMode.None;
+    }
+
+    [ContextMenu("OnlyPreview")]
+    public void OnlyPreview()
+    {
+        _canPlayerChangeView = false;
+        SetViewToPreview();
+    }
     [ContextMenu("OnlyBoardView")]
     public void OnlyBoardView()
     {
@@ -47,6 +59,11 @@ public class ViewManager : MonoBehaviour
         SetViewToBoard();
     }
 
+    private void SetViewToPreview()
+    {
+        _previewCamera.Prioritize();
+        Cursor.lockState = CursorLockMode.Locked;
+    }
     private void SetViewToPlayer()
     {
         _playerCamera.Prioritize();

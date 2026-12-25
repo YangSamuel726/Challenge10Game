@@ -7,6 +7,7 @@ using UnityEngine;
 
 public class InGameFlowManager : MonoBehaviour
 {
+    [SerializeField] private PreviewManager _previewManager;
     [SerializeField] private TurnManager _turnManager;
     [SerializeField] private ViewManager _viewManager;
 
@@ -16,15 +17,21 @@ public class InGameFlowManager : MonoBehaviour
     [SerializeField] private EventSO _turnGameStartEvent;
     [SerializeField] private EventSO _endShowEvent;
 
-    private void Start()
+    private void OnEnable()
     {
+        Debug.Log($"[{GetType()}]: OnEnable method called");
         _previewEvent.RegisterEvent(PreviewFlow);
         _startMessageCardFlow.RegisterEvent(StartMessageCardFlow);
         _turnGameStartEvent.RegisterEvent(TurnFlow);
         _endShowEvent.RegisterEvent(EndShowFlow);
     }
 
-    private void OnDestroy()
+    private void Start()
+    {
+        _viewManager.OnlyPreview();
+    }
+
+    private void OnDisable()
     {
         _previewEvent.UnregisterEvent(PreviewFlow);
         _startMessageCardFlow.UnregisterEvent(StartMessageCardFlow);
@@ -34,7 +41,7 @@ public class InGameFlowManager : MonoBehaviour
 
     private void PreviewFlow()
     {
-        _startMessageCardFlow.Invoke(); // 임시
+        _previewManager.PreviewStart();
     }
 
     private void StartMessageCardFlow()
