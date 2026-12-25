@@ -26,6 +26,9 @@ public class SceneLoader : MonoBehaviour
     [SerializeField] private FloatEventSO _sceneLoadStartEvent;
     [SerializeField] private EventSO _sceneLoadEndEvent;
 
+    [Space(20), Header("Plus Setting")]
+    [SerializeField] private float _middleWaitTime = 1f;
+
     private void Awake()
     {
         if (_instance == null)
@@ -76,6 +79,8 @@ public class SceneLoader : MonoBehaviour
             {
                 await UnloadAnotherNotExclusiveScene();
             }
+
+            await Awaitable.WaitForSecondsAsync(_middleWaitTime);
 
             await LoadScene(loadScene);
 

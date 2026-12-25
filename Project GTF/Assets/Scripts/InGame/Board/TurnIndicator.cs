@@ -16,8 +16,18 @@ public class TurnIndicator : MonoBehaviour
     [SerializeField] private int _farGlitchCount = 2;
     [SerializeField] private int _nearGlitchCount = 4;
 
+    [Space(20)]
+    [SerializeField] private AudioSource _beepPlayer;
+    [SerializeField] private AudioClip _opponentTurnSFX;
+    [SerializeField] private AudioClip _playerTurnSFX;
+
     private ETurn _currentTurn;
     private Coroutine _glitchRoutine;
+
+    private void Start()
+    {
+        Show(ETurn.None);
+    }
 
     public void Show(ETurn turn)
     {
@@ -43,6 +53,15 @@ public class TurnIndicator : MonoBehaviour
     {
         _playerLight.SetActive(turn == ETurn.PlayerTurn);
         _opponentLight.SetActive(turn == ETurn.OpponentTurn);
+
+        if (turn == ETurn.PlayerTurn)
+        {
+            _beepPlayer.PlayOneShot(_playerTurnSFX);
+        }
+        else if (turn == ETurn.OpponentTurn)
+        {
+            _beepPlayer.PlayOneShot(_opponentTurnSFX);
+        }
     }
 
     private void GlitchLight(float time, int count)

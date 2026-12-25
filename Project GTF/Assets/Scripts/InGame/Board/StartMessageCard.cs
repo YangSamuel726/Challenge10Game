@@ -17,6 +17,8 @@ public class StartMessageCard : MonoBehaviour, IPointerClickHandler, IPointerEnt
 
     [SerializeField] private EventSO _cardStartButtonEvent;
 
+    [SerializeField] private AudioSource _messageCardUpPlayer;
+
     private bool _isZoomedIn = false;
 
     private Coroutine _zoomedInCoroutine;
@@ -56,6 +58,8 @@ public class StartMessageCard : MonoBehaviour, IPointerClickHandler, IPointerEnt
         _isZoomedIn = true;
         _outLine.SetActive(false);
         _startGameButton.gameObject.SetActive(true);
+
+        _messageCardUpPlayer.Play();
 
         Transform cameraTF = Camera.main.transform;
         float elapsedTime = 0f;
