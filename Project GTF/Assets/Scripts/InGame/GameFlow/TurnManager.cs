@@ -119,6 +119,7 @@ public class TurnManager : MonoBehaviour
 
 public enum ETurn
 {
+    None,
     PlayerTurn,
     OpponentTurn
 }
