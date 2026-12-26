@@ -10,6 +10,7 @@ public class TurnManager : MonoBehaviour
     [SerializeField] private DiceManager _diceManager;
     [SerializeField] private BoardManager _boardManager;
     [SerializeField] private TurnIndicator _turnIndicator;
+    [SerializeField] private ApproachSound _approachSound;
 
     [Space(20)]
     [SerializeField] private EventSO _playerTurnEndEvent;
@@ -95,8 +96,15 @@ public class TurnManager : MonoBehaviour
     {
         int diceNum = await _diceManager.GetDiceNumber();
 
-        _turnIndicator.TryGlitch(_boardManager.OpponentProgress);
+        // 상대의 도착이 확정된 순간을 표시등 고장으로 알린다
+        if (_boardManager.WillOpponentArrive(diceNum))
+        {
+            _turnIndicator.Glitch();
+        }
+
+        _approachSound.StartWalk();
         await _boardManager.MoveOpponentPiece(diceNum);
+        _approachSound.StopWalk();
 
         _turnTarget = ETurn.PlayerTurn;
         _opponentTurnEndEvent.Invoke();

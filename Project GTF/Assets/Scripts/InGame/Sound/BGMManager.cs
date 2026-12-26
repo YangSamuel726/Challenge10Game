@@ -26,6 +26,12 @@ public class BGMManager : MonoBehaviour
         _sceneLoadStartEvent.UnregisterEvent(BGMFadeOut);
     }
 
+    // 지금 볼륨에서 volume까지 time초 동안 바꾼다
+    public void ChangeVolume(float volume, float time)
+    {
+        VolumeControlAsync(time, _bgmPlayer.volume, Mathf.Clamp01(volume));
+    }
+
     private void BGMFadeOut(float fadeoutTime)
     {
         VolumeControlAsync(fadeoutTime, _bgmPlayer.volume, 0f);

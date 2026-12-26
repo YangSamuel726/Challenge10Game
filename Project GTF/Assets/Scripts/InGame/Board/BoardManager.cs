@@ -26,6 +26,9 @@ public class BoardManager : MonoBehaviour
     // 상대 말이 골에 얼마나 가까운지 (0 ~ 1)
     public float OpponentProgress => (float)_currentOpponentRoadIndex / (_road.Length - 1);
 
+    // 상대 말이 moveCount칸 움직이면 골에 도착하는지
+    public bool WillOpponentArrive(int moveCount) => _currentOpponentRoadIndex + moveCount >= _road.Length - 1;
+
     [Space(20)]
     [SerializeField] private EventSO _playerArriveEvent;
     [SerializeField] private EventSO _opponentArriveEvent;

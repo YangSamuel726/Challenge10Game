@@ -10,11 +10,8 @@ public class TurnIndicator : MonoBehaviour
     [SerializeField] private GameObject _opponentLight;
 
     [Space(20)]
-    [SerializeField, Range(0f, 1f)] private float _glitchChance = 0.5f;
-    [SerializeField] private float _farGlitchTime = 2f;
-    [SerializeField] private float _nearGlitchTime = 1.4f;
-    [SerializeField] private int _farGlitchCount = 2;
-    [SerializeField] private int _nearGlitchCount = 4;
+    [SerializeField] private float _glitchTime = 1.4f;
+    [SerializeField] private int _glitchCount = 4;
 
     [Space(20)]
     [SerializeField] private AudioSource _beepPlayer;
@@ -36,19 +33,6 @@ public class TurnIndicator : MonoBehaviour
         TurnLightActivate(_currentTurn);
     }
 
-    // 확률로 고장 연출 실행. 상대가 골에 가까울수록(progress 0 ~ 1) 짧은 시간에 많이 깜빡인다
-    public void TryGlitch(float progress)
-    {
-        if (Random.value >= _glitchChance)
-        {
-            return;
-        }
-
-        float time = Mathf.Lerp(_farGlitchTime, _nearGlitchTime, progress);
-        int count = Mathf.RoundToInt(Mathf.Lerp(_farGlitchCount, _nearGlitchCount, progress));
-        GlitchLight(time, count);
-    }
-
     private void TurnLightActivate(ETurn turn)
     {
         _playerLight.SetActive(turn == ETurn.PlayerTurn);
@@ -64,9 +48,10 @@ public class TurnIndicator : MonoBehaviour
         }
     }
 
-    private void GlitchLight(float time, int count)
+    // 고장 난 것처럼 두 불빛을 번갈아 깜빡인다
+    public void Glitch()
     {
-        if (count <= 0)
+        if (_glitchCount <= 0)
         {
             Debug.LogWarning($"[{GetType()}]: Invalid GlitchCount");
             return;
@@ -76,7 +61,7 @@ public class TurnIndicator : MonoBehaviour
         {
             StopCoroutine(_glitchRoutine);
         }
-        _glitchRoutine = StartCoroutine(GlitchRoutine(time, count));
+        _glitchRoutine = StartCoroutine(GlitchRoutine(_glitchTime, _glitchCount));
     }
 
     private IEnumerator GlitchRoutine(float time, int count)
