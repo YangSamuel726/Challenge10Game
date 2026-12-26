@@ -94,7 +94,7 @@ public class TurnManager : MonoBehaviour
 
     private async Task OpponentTurn()
     {
-        int diceNum = await _diceManager.GetDiceNumber();
+        int diceNum = await _diceManager.GetDiceNumber(_boardManager.IsOpponentInDanger);
 
         // 상대의 도착이 확정된 순간을 표시등 고장으로 알린다
         if (_boardManager.WillOpponentArrive(diceNum))

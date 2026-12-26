@@ -18,6 +18,8 @@ public class BoardManager : MonoBehaviour
     [SerializeField] private int _opponentStartIndex = 8;
     [SerializeField] private Vector3 _roadPosOffset;
     [SerializeField] private float _afterMoveDelay;
+    [Tooltip("두 말의 간격이 이 칸 수 이하면 상대가 위기")]
+    [SerializeField] private int _dangerDistance = 6;
     private int _currentPlayerRoadIndex;
     private int _currentOpponentRoadIndex;
 
@@ -28,6 +30,16 @@ public class BoardManager : MonoBehaviour
 
     // 상대 말이 moveCount칸 움직이면 골에 도착하는지
     public bool WillOpponentArrive(int moveCount) => _currentOpponentRoadIndex + moveCount >= _road.Length - 1;
+
+    // 상대 말이 moveCount칸 움직이면 해당 진행도(0 ~ 1)에 처음 닿거나 넘어가는지
+    public bool WillOpponentPass(float progress, int moveCount)
+    {
+        float passIndex = progress * (_road.Length - 1);
+        return _currentOpponentRoadIndex < passIndex && _currentOpponentRoadIndex + moveCount >= passIndex;
+    }
+
+    // 맵의 절반을 넘기 전에 플레이어에게 따라잡히기 직전인지
+    public bool IsOpponentInDanger => OpponentProgress < 0.5f && _currentOpponentRoadIndex - _currentPlayerRoadIndex <= _dangerDistance;
 
     [Space(20)]
     [SerializeField] private EventSO _playerArriveEvent;
