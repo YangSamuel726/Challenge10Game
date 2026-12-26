@@ -33,6 +33,12 @@ public class TitleManager : MonoBehaviour
 
     private void OnOption()
     {
+        if (OptionManager.Instance == null)
+        {
+            Debug.LogWarning($"[{GetType()}]: OptionManager가 null입니다.");
+            return;
+        }
 
+        OptionManager.Instance.Open();
     }
 }

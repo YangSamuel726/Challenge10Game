@@ -14,6 +14,9 @@ public class ViewManager : MonoBehaviour
     private bool _canPlayerChangeView = false;
     private bool _isPlayerView = false;
 
+    public bool CanPlayerChangeView => _canPlayerChangeView;
+    public bool IsPlayerView => _isPlayerView;
+
     private void Update()
     {
         if (_canPlayerChangeView == true)
