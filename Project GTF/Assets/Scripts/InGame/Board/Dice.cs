@@ -15,6 +15,8 @@ public class Dice : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     private const float StillTime = 0.3f;
     private const float MaxRollTime = 5f;
     private const float FlatDot = 0.98f;
+    // 클립 앞부분의 무음. 건너뛰어야 닿는 순간과 소리가 맞는다
+    private const float RollSoundStartTime = 0.09f;
 
     // _faces와 같은 순서의 로컬 방향
     private static readonly Vector3[] FaceDirections =
@@ -40,10 +42,14 @@ public class Dice : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
     [SerializeField] private float _showTime = 0.8f;
     [SerializeField] private float _flyTime = 0.3f;
 
+    [Space(20)]
+    [SerializeField] private AudioSource _rollPlayer;
+
     private Rigidbody _rigidbody;
     private TaskCompletionSource<int> _rollResult;
     private PointerEventData _pointer;
     private bool _canGrab;
+    private bool _isWaitingLanding;
     private Vector3 _homePosition;
     private Quaternion _homeRotation;
 
@@ -146,7 +152,33 @@ public class Dice : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
         _rigidbody.rotation = Random.rotationUniform;
         _rigidbody.linearVelocity = Vector3.ClampMagnitude(velocity, _maxThrowSpeed);
         _rigidbody.angularVelocity = Random.onUnitSphere * _spinSpeed;
+        _isWaitingLanding = true;
         StartCoroutine(WaitForResult());
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        PlayLandingSound(collision);
+    }
+
+    // 바닥에 닿은 채로 놓으면 Enter가 다시 불리지 않는다
+    private void OnCollisionStay(Collision collision)
+    {
+        PlayLandingSound(collision);
+    }
+
+    // 구르는 소리 전체가 담긴 클립이라 던질 때마다 처음 닿는 순간에 한 번만 재생한다
+    private void PlayLandingSound(Collision collision)
+    {
+        if (_isWaitingLanding == false || collision.GetContact(0).normal.y < 0.5f)
+        {
+            return;
+        }
+
+        _isWaitingLanding = false;
+        _rollPlayer.pitch = Random.Range(0.9f, 1.1f);
+        _rollPlayer.Play();
+        _rollPlayer.time = RollSoundStartTime;
     }
 
     private IEnumerator WaitForResult()
